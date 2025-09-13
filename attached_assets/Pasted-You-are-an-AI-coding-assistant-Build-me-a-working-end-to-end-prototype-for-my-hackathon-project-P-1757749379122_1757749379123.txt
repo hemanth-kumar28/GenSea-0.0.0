@@ -1,0 +1,120 @@
+You are an AI coding assistant. Build me a working end-to-end prototype for my hackathon project.
+
+Project Title: AI-Driven Platform for Oceanographic, Fisheries & eDNA Insights
+Theme: Tech for Climate Action
+Goal: Create a prototype that integrates oceanographic, fisheries, and eDNA data, applies ML to predict fish abundance & biodiversity hotspots, and shows the results in an interactive dashboard with maps, graphs, and alerts.
+
+1. Tech Stack to Use
+
+Language: Python
+
+Data Handling: Pandas, NumPy
+
+ML Models: Scikit-learn (RandomForest, Logistic Regression)
+
+Visualization: Matplotlib, Plotly, Seaborn
+
+Dashboard: Streamlit
+
+Maps: Folium / Plotly maps
+
+Deployment: Run via streamlit run app.py
+
+2. Dataset Setup
+
+Create 3 sample CSVs (small mock data for demo):
+
+oceanographic.csv → columns: date, location, temperature, salinity, oxygen
+
+fisheries.csv → columns: date, location, fish_count, species_name
+
+edna.csv → columns: date, location, biodiversity_index, species_detected
+
+Make sure datasets have some common keys: date + location.
+
+Include at least 50 rows of dummy but realistic values.
+
+3. Data Integration Module
+
+Load the 3 CSVs using Pandas.
+
+Merge them on date + location.
+
+Clean missing values (fill with mean/median).
+
+Show a preview table in the dashboard.
+
+4. ML Prediction Module
+
+Train RandomForestRegressor to predict fish_count from oceanographic + biodiversity features.
+
+Train LogisticRegression to classify whether a location is a biodiversity hotspot (biodiversity_index > threshold).
+
+Split into train/test sets, show accuracy scores.
+
+Generate predictions for new inputs.
+
+5. Dashboard Features (Streamlit)
+
+File Upload Option → user can upload their own CSVs.
+
+Tabs:
+
+📊 Data Overview → show merged dataset, stats.
+
+📈 Visualizations → line charts (temp vs fish_count), bar charts (species count), scatter plots.
+
+🌍 Maps → Folium/Plotly map showing hotspots (red = high risk, green = safe).
+
+🤖 AI Predictions → user selects inputs (temperature, salinity, etc.) → model predicts fish_count & hotspot yes/no.
+
+🚨 Alerts → if predicted fish_count < threshold OR biodiversity risk high → display “⚠️ Overfishing Risk Zone Detected”.
+
+6. User Flow
+
+Open app in browser.
+
+Upload CSVs (or use sample ones provided).
+
+Explore merged dataset.
+
+Check visualizations & trends.
+
+View map with hotspots.
+
+Enter new conditions (e.g., temp=28°C, salinity=35 PSU) → get prediction for fish abundance + biodiversity hotspot.
+
+See alerts/recommendations.
+
+7. Extra Features for Hackathon Polish
+
+Add a beautiful landing page in Streamlit → project title, problem statement, solution.
+
+Add a sidebar with project description & team info.
+
+Add download option → export prediction results as CSV.
+
+Add sustainability recommendations → e.g., “Reduce fishing pressure”, “Protect marine reserve”.
+
+8. Deployment
+
+Make sure app runs with:
+
+streamlit run app.py
+
+
+Deploy either on Replit, Streamlit Cloud, or Hugging Face Spaces for judges to test live.
+
+9. Deliverables for Hackathon
+
+Prototype Demo: Working Streamlit dashboard.
+
+Pitch Slides: Problem → Solution → Demo → Impact → Future Scope.
+
+Future Scope Section:
+
+Real-time satellite/ocean API integration.
+
+IoT buoys for live eDNA sampling.
+
+Scalable cloud platform for global research.
